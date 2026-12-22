@@ -12,11 +12,12 @@ class StudyTests(unittest.TestCase):
     def test_rolling_and_manual(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "x.vtt"
+            # The first rolling cue contains a space-only line, not a cue separator.
             path.write_text(
                 """WEBVTT
 
 00:00:00.000 --> 00:00:01.000 align:start position:0%
-
+\x20
 Hello<00:00:00.500><c> world</c>
 
 00:00:01.000 --> 00:00:02.500 align:start position:0%
