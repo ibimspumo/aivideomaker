@@ -1,0 +1,18 @@
+{
+  "plastic": {"channel":"plastic","roughness":0.44,"ior":1.46},
+  "metal": {"channel":"metal","metallic":0.86,"roughness":0.32},
+  "cloth": {"channel":"cloth","roughness":0.86,"sheen":0.22},
+  "road": {"channel":"road","roughness":0.95,"specular":0.38},
+  "asphalt": {"channel":"road","roughness":0.9,"normal_strength":0.7,"specular":0.48},
+  "timber": {"channel":"wood","roughness":0.55,"clearcoat":0.14},
+  "fabric": {"channel":"cloth","roughness":0.91,"sheen":0.48},
+  "silk": {"channel":"cloth","roughness":0.37,"sheen":0.62},
+  "steel": {"channel":"metal","metallic":1,"roughness":0.24},
+  "brass": {"channel":"metal","metallic":0.96,"roughness":0.28,"clearcoat":0.12},
+  "rubber": {"channel":"plain","roughness":0.87,"specular":0.35},
+  "ceramic": {"channel":"plain","roughness":0.26,"clearcoat":0.45},
+  "plastic_gloss": {"channel":"plastic","roughness":0.23,"ior":1.47,"clearcoat":0.32},
+  "clear_glass": {"channel":"plain","roughness":0.055,"ior":1.52,"transmission":0.96,"clearcoat":0.22},
+  "water": {"channel":"plain","roughness":0.105,"ior":1.333,"transmission":0.84,"planar":1,"water":true,"waves":0.74},
+  "puddle": {"channel":"plain","roughness":0.18,"ior":1.333,"transmission":0.52,"planar":0.92,"water":true,"waves":0.24}
+}

@@ -1,0 +1,12 @@
+{
+  "reflections": false,
+  "warmth": 0.46,
+  "sun_power": 1.36,
+  "ambient_power": 0.68,
+  "scattering": 0.49,
+  "haze": 1.27,
+  "aperture": 0.048,
+  "bloom_strength": 0.18,
+  "fill": 0.29,
+  "lamp_shadows": 0
+}

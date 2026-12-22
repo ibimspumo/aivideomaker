@@ -1,0 +1,18 @@
+{
+    "reflection_strength": 1.12,
+    "ground_contact": 0.87,
+    "plane_y": 0.005,
+    "lamp_power": 1.48,
+    "lamp_shadows": 4,
+    "shadow_softness": 1.65,
+    "lamp_scattering": 0.048,
+    "sun_power": 0.31,
+    "ambient_power": 0.42,
+    "emissive_power": 0.62,
+    "scattering": 0,
+    "aperture": 0.058,
+    "bloom_strength": 0.25,
+    "haze": 0.85,
+    "fill": 0.32,
+    "exposure": -0.07
+}

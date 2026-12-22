@@ -1,0 +1,18 @@
+{
+  "shots": [
+    ["opening", 8, 53],
+    ["opening", 80, 120],
+    ["opening", 143, 187],
+    ["race", 650, 699],
+    ["race", 774, 806],
+    ["replay", 829, 857]
+  ],
+  "captions": [
+    [0, 15, "In this town,"],
+    [15, 33, "everyone is"],
+    [33, 56, "SLOW.", "#ffda36"],
+    [85, 104, "Except"],
+    [104, 121, "ME.", "#77f9ff"],
+    [178, 204, "THIRD?!", "#ff7355"]
+  ]
+}
