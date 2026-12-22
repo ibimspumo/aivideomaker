@@ -256,6 +256,24 @@ void main() {
             color += bloomStrength * (.45 * bloomLevel(lod) + .35 * bloomLevel(lod + 1.5)
                                     + .20 * bloomLevel(lod + 3.));
         }
-        fragColor = vec4(displayTransform(color), 1.);
+        vec3 display = displayTransform(color);
+#ifdef INK_OUTLINES
+        // Contours at silhouettes and hard folds, independent of surface colour.
+        vec2 pixel = 1. / vec2(textureSize(zbuf,0));
+        float ink = 0.;
+        vec3 n = textureLod(normal,uv,0.).rgb;
+        for (int i=0; i<4; ++i) {
+            vec2 dir = vec2(cos(float(i)*1.57079633),sin(float(i)*1.57079633));
+            vec2 st = uv + dir * pixel * max(1.,.00115/pixel.x);
+            float dz = abs(eyeDepth(st)-d)/max(d,.1);
+            float fold = length(textureLod(normal,st,0.).rgb-n);
+            ink=max(ink,max(smoothstep(.011,.045,dz),.53*smoothstep(.37,.69,fold)));
+        }
+        float v = dot(display,LUMA);
+        float bands = floor(v * 7.) + smoothstep(.32,.68,fract(v * 7.));
+        display += .34 * (bands/7. - v);
+        display = mix(display,vec3(.034,.035,.053),.79*ink);
+#endif
+        fragColor = vec4(display, 1.);
     }
 }

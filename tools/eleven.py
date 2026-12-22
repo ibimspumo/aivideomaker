@@ -15,6 +15,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 ROOT = Path(__file__).resolve().parents[1]
 ENV = ROOT / ".env"
 NAME = "ELEVENLABS_API_KEY"
+PROFILES = Path(__file__).with_name("voice_profiles.json")
 PLACEHOLDER = "HIER_EINFUEGEN"
 PAGES = {
     "signup": "https://elevenlabs.io/app/sign-up",
@@ -158,10 +159,28 @@ def generate(args):
     if not text:
         raise SetupError("empty_script")
     if args.action == "speak":
+        preset = profiles().get(args.profile, {})
+        if not args.voice and preset:
+            matches = [v["id"] for v in voices(False) if v["name"].split(" - ")[0] == preset["candidate"]]
+            if len(matches) != 1:
+                raise SetupError("choose_available_voice_id")
+            args.voice = matches[0]
+        if not args.voice:
+            raise SetupError("choose_voice_or_profile")
         if not re.fullmatch(r"[a-zA-Z0-9_-]+", args.voice):
             raise SetupError("invalid_voice_id")
         route = "v1/text-to-speech/" + args.voice
         payload = {"text": text, "model_id": "eleven_multilingual_v2"}
+        if preset:
+            payload["voice_settings"] = {
+                "speed": preset["speed"],
+                "stability": preset["stability"],
+                "similarity_boost": 0.75,
+                "style": 0,
+                "use_speaker_boost": True,
+            }
+        if args.language:
+            payload["language_code"] = args.language
     else:
         route = "v1/sound-generation"
         payload = {"text": text, "model_id": "eleven_text_to_sound_v3"}
@@ -174,7 +193,13 @@ def generate(args):
     return "audio_saved"
 
 
+def profiles():
+    return json.loads(PROFILES.read_text(encoding="utf-8"))
+
+
 def run(args):
+    if args.action == "profiles":
+        return profiles()
     if args.action == "open":
         url = PAGES[args.page]
         try:
@@ -197,7 +222,7 @@ def run(args):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
-    for action in ("status", "edit", "check", "voices"):
+    for action in ("status", "edit", "check", "voices", "profiles"):
         sub.add_parser(action)
     sub.add_parser("open").add_argument("page", choices=PAGES)
     for action in ("speak", "effect"):
@@ -206,7 +231,9 @@ def main(argv=None):
         cmd.add_argument("output", type=Path)
         cmd.add_argument("--spend-credits", action="store_true", required=True)
         if action == "speak":
-            cmd.add_argument("--voice", required=True)
+            cmd.add_argument("--voice", help="Use this voice ID instead of the preset candidate")
+            cmd.add_argument("--profile", choices=profiles())
+            cmd.add_argument("--language", choices=["de", "en"])
     try:
         print(json.dumps(run(parser.parse_args(argv)), ensure_ascii=False))
     except SetupError as exc:

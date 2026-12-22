@@ -1,0 +1,11 @@
+{
+  "shots": [["pursuit",0,44], ["law",0,46], ["countdown",0,66], ["flare",0,54], ["choice",0,60]],
+  "captions": [
+    [0,22,"Er jagt mich."],[23,44,"Bei Rot...","#ff9084"],
+    [46,69,"...erstarrt"],[69,90,"jeder."],
+    [92,116,"Bei Grün?","#91ff96"],[116,134,"Noch drei"],[134,156,"Schritte."],
+    [157,183,"Aber ich hatte"],[183,210,"ein Rücklicht.","#ff9186"],
+    [210,235,"Batterie: 1 %","#ffae6a"],[235,270,"Licht aus oder warten?"]
+  ],
+  "sound":{"effects":[[22,"record-scratch",-10,40],[96,"huss-huss-huss",-9,1300],[182,"vine-boom",-13,45],[230,"huh",-13]]}
+}

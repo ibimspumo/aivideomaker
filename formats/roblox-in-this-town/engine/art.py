@@ -5,7 +5,7 @@ import skia
 from PIL import Image, ImageFont, ImageDraw
 
 SIZE = 768
-FONTS = R / "fonts"
+FONTS = R.parents[1] / "engine" / "fonts"
 INK = "15101c"
 
 

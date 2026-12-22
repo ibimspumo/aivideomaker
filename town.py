@@ -100,10 +100,11 @@ def prepare_audio(plan, args):
     yield
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(template_dir=None):
+    parser = argparse.ArgumentParser(description=template_dir.name if template_dir else __doc__)
     parser.add_argument("action", choices=["catalog", "new", "sheet", "still", "render"])
-    parser.add_argument("--template", choices=["performance", "classic"], default="performance")
+    if not template_dir:
+        parser.add_argument("--template", choices=["performance", "classic"], default="performance")
     parser.add_argument("--look", choices=["legacy", *PRESETS], default="high")
     parser.add_argument("--silent", action="store_true", help="Render without sound")
     parser.add_argument("--fetch", action="store_true", help="Fetch missing Myinstants cues for this cut")
@@ -126,15 +127,25 @@ def main():
         from performance import CATALOG
         from timeline import PRESETS as shots
 
+        if template_dir:
+            shots = {
+                **shots,
+                **{key: "custom" for key in runpy.run_path(str(template_dir / "scenes.py"))["SCENES"]},
+            }
         print(json.dumps({**CATALOG, "shots": shots, "looks": [*PRESETS, "legacy"]}, indent=2))
         return
     if args.action == "new":
         if not args.project:
             parser.error("Choose a new project directory, e.g. projects/episode-01")
         args.project.mkdir(parents=True, exist_ok=False)
-        template = "performance.json" if args.template == "performance" else "demo.json"
-        shutil.copyfile(FORMAT / template, args.project / "edit.json")
-        shutil.copyfile(FORMAT / "scenes.py", args.project / "scenes.py")
+        source = template_dir or FORMAT
+        template = (
+            "edit.json"
+            if template_dir
+            else ("performance.json" if args.template == "performance" else "demo.json")
+        )
+        shutil.copyfile(source / template, args.project / "edit.json")
+        shutil.copyfile(source / "scenes.py", args.project / "scenes.py")
         print(args.project / "edit.json")
         return
     if args.scenes and not args.project:
@@ -148,8 +159,11 @@ def main():
             load_materials(args.materials)
     except (ValueError, TypeError, OSError) as exc:
         parser.error(str(exc))
-    scenes = runpy.run_path(str(args.project / "scenes.py"))["SCENES"] if args.scenes else None
-    plan = Timeline(args.project / "edit.json" if args.project else FORMAT / "demo.json", scenes)
+    # A project's Python code is opt-in. Otherwise use the built-in shot library.
+    scene_dir = args.project if args.scenes else template_dir
+    scenes = runpy.run_path(str(scene_dir / "scenes.py"))["SCENES"] if scene_dir else None
+    project = args.project or template_dir
+    plan = Timeline(project / "edit.json" if project else FORMAT / "demo.json", scenes)
     start = args.start
     end = args.end if args.end is not None else plan.length
     if not 0 <= start < end <= plan.length:
@@ -178,14 +192,6 @@ def main():
     if target.exists():
         parser.error(f"{target} exists. Choose a new version with -o")
     target.parent.mkdir(parents=True, exist_ok=True)
-    if settings is not None:
-        from engine.device import LIB
-
-        if not LIB.exists():
-            from engine.build import main as build
-
-            print("Building the C++ renderer. Use --look legacy for the compatibility renderer.", flush=True)
-            build()
     with (
         prepare_audio(plan, args),
         closing(Renderer(plan, args.width, args.ss or 1, settings)) as renderer,

@@ -54,7 +54,7 @@ Eine neue Funktion nimmt die Quellmarke einschließlich halber Schritte entgegen
 | Rollen und Gestik | [cast.py](engine/cast.py) mit `actor` für `hero`, `gran`, `mayor` oder 0–19. `cat` für Kevin. [art.py](engine/art.py) zeichnet Gesichter |
 | Bewegung und Kamera | [street.py](engine/street.py) mit `runner`, `spectators`, `rail`, `kick`, `gust`. [race.py](engine/race.py) für Seil, Konfetti und Rennen |
 | Kulissen und Props | [plaza.py](engine/plaza.py), [room.py](engine/room.py), [props.py](engine/props.py), [snail.py](engine/snail.py) |
-| Bildaufbau | [stage.py](engine/stage.py) für `World` und `Node`, [projector.py](engine/projector.py) für GPU und `project(world)` zur Messung der Bildpositionen |
+| Bildaufbau | [scene.py](../../engine/scene.py) für `World` und `Node`, [projector.py](../../engine/projector.py) für die GPU und [camera.py](../../engine/camera.py) für `project(world)` zur Messung der Bildpositionen |
 | Schnitt | [timeline.py](engine/timeline.py) und [captions.py](engine/captions.py) |
 
 Kopiere für neue Folgen nur die Projektdateien. Ein Schnitt oder eine Änderung des Tons braucht weder einen neuen Cast noch neue Shader.

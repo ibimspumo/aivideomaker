@@ -1,0 +1,14 @@
+{
+  "town": {"candidate":"Liam","speed":1.08,"stability":0.44},
+  "progression": {"candidate":"Will","speed":1.07,"stability":0.42},
+  "rules": {"candidate":"Chris","speed":1.06,"stability":0.59},
+  "warning": {"candidate":"Lily","speed":0.96,"stability":0.58},
+  "witness": {"candidate":"Eric","speed":0.99,"stability":0.56},
+  "authority": {"candidate":"Daniel","speed":0.97,"stability":0.71},
+  "reply": {"candidate":"Sarah","speed":1.01,"stability":0.46},
+  "archive": {"candidate":"George","speed":0.93,"stability":0.67},
+  "deadpan": {"candidate":"Chris","speed":1.11,"stability":0.56},
+  "comparison": {"candidate":"Brian","speed":0.99,"stability":0.64},
+  "challenger": {"candidate":"Adam","speed":1.0,"stability":0.5},
+  "rush": {"candidate":"Charlie","speed":1.08,"stability":0.39}
+}

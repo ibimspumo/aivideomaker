@@ -74,3 +74,7 @@ FROM latest l JOIN concepts c USING(video) JOIN events e USING(video)
 WHERE c.concept = 'roblox-in-this-town' AND e.kind = 'hook'
 ORDER BY l.views DESC;
 ```
+
+## Stimmen, Tempo und Pausen
+
+`uv run --locked research.py --concept character-drama voices` zeigt die Tabelle `voice_profiles` mit der Original-URL. Die [Messanleitung](../../text-to-speech/references/casting.md) erklärt die Auswertung und das lokale Format. Pro Quelle enthält das optionale Objekt `voice` mindestens `source` und `seconds`. Ergänze `lang`, `speech_share`, `first_speech`, `pauses`, `median_pause`, `words`, `wps` und die selbst formulierte Hörnotiz `direction` nur bei vorliegendem Beleg. Für Musik ohne Sprachtranskription gehören keine Wortzahlen oder Sprechpausen ins Profil.

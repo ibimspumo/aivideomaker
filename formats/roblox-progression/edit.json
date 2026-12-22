@@ -1,0 +1,10 @@
+{
+  "shots": [["benchmark",0,46], ["zero",0,46], ["absorb",0,84], ["awakening",0,64]],
+  "captions": [
+    [0,24,"Sein Kristall?"],[24,46,"Stufe 99.","#ffdf67"],
+    [46,67,"Meiner?"],[67,92,"Null.","#aaaaec"],
+    [92,111,"Dann"],[111,130,"fraß er"],[130,154,"das Licht.","#74ffef"],
+    [177,205,"Und der Riese..."],[205,240,"„Mein Herz!“","#ffd378"]
+  ],
+  "sound":{"effects":[[46,"record-scratch",-11,40],[113,"whoosh",-10],[144,"whoosh",-8],[189,"vine-boom",-12,45]]}
+}

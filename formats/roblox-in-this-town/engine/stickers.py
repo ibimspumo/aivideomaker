@@ -1,6 +1,6 @@
-from video import *
+from town_timing import *
 
-FONT = str(R / "fonts" / "Barlow-ExtraBold.ttf")
+FONT = str(R.parents[1] / "engine" / "fonts" / "Barlow-ExtraBold.ttf")
 
 
 @lru_cache(None)

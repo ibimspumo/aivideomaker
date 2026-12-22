@@ -5,7 +5,7 @@ description: Plane und mische Sprecher, vertraute Myinstants-Meme-Sounds, Geräu
 
 # Tonregie
 
-Lies [Mischung und Export](references/mix.md). Verwende denselben Projektordner und dieselbe `edit.json` wie das Bildteam.
+Lies zuerst die Tonoptionen des gewählten Formats. Die folgende [Mischung](references/mix.md) mit 30 Marken pro Sekunde und `edit.json` gilt für die drei Blockformate. Bei [Marble Music](../marble-music/SKILL.md) steuert die Partitur alle Kontakte. Bei den übrigen Formaten verwende deren eigene Tonspur und Zeitangaben. Plane Meme-Effekte vor allem bei Comedy und lass bei Horror Platz für Stille.
 
 1. Markiere zuerst die verständlichen Sprachfenster. Standard für neue Takes ist [ElevenLabs](../text-to-speech/SKILL.md), falls die Produktion dafür freigegeben ist. Nutze eine vorhandene Aufnahme weiter. Setze Takes, Sprache, Pegel und verwendete Stimme im lokalen Briefing fest. Für eine stumme Probe genügt `--silent`.
 2. Plane als Standard für Comedy die wiedererkennbaren Myinstants-Akzente. Suche zuerst lokal, etwa mit `uv run --locked research.py sounds bremsen`, `sounds kevin` oder `sounds impact --limit 5`. Der [Katalog](../../research/sounds.jsonl) enthält pro Eintrag den Originalbutton und einen konkreten Einsatz. Wiederkehrende Figuren dürfen ihr akustisches Erkennungszeichen behalten. Nutzungsrechte an den einzelnen Aufnahmen sind gesondert zu klären. Die MIT-Lizenz des Codes gilt dafür nicht.

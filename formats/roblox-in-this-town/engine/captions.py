@@ -1,6 +1,6 @@
 """Social captions, speed badges, and the in-camera replay overlay."""
 
-from video import *
+from town_timing import *
 import stickers as st
 from projector import project
 import textwrap
@@ -85,7 +85,7 @@ def tag(kind, value):
         d.arc(tuple(i * m for i in b), a, e, fill="#" + c, width=w * m)
 
     def word(t, x, y, size, c, font="Barlow-ExtraBold.ttf"):
-        ft = ImageFont.truetype(str(R / "fonts" / font), m * size)
+        ft = ImageFont.truetype(str(R.parents[1] / "engine" / "fonts" / font), m * size)
         bb = ft.getbbox(t)
         d.text((x * m - (bb[0] + bb[2]) / 2, y * m - (bb[1] + bb[3]) / 2), t, font=ft, fill="#" + c)
 

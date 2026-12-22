@@ -80,11 +80,15 @@ def library():
 
 
 class Device:
-    def __init__(self, width, height, shadow_size, layers=320, tile_size=512):
+    def __init__(self, width, height, shadow_size, layers=320, tile_size=512, *, ink=False):
         self.lib = library()
         shaders = [
             (HERE / "shaders" / name).read_bytes() for name in ("mesh.vert", "surface.frag", "post.frag")
         ]
+        if ink:
+            shaders[-1] = shaders[-1].replace(
+                b"#version 430 core", b"#version 430 core\n#define INK_OUTLINES", 1
+            )
         self.tile_size = tile_size
         self.rgb = np.empty((height, width, 3), np.uint8)
         self.ctx = moderngl.create_standalone_context(require=430)
@@ -133,10 +137,17 @@ class Device:
         image = cv2.imread(str(path), cv2.IMREAD_UNCHANGED)
         if image is None or image.ndim != 3 or image.shape[2] != 3 or image.shape[1] != 2 * image.shape[0]:
             raise ValueError("Expected a readable RGB equirectangular panorama with aspect ratio 2:1")
-        pixels = np.ascontiguousarray(image[::-1, :, ::-1], dtype=np.float32)
+        pixels = np.ascontiguousarray(image[:, :, ::-1], dtype=np.float32)
         if image.dtype in (np.uint8, np.uint16):
             pixels /= np.iinfo(image.dtype).max
             pixels = np.where(pixels <= 0.04045, pixels / 12.92, ((pixels + 0.055) / 1.055) ** 2.4)
+        self.environment_rgb(pixels)
+
+    def environment_rgb(self, rgb):
+        """Set a linear, top-down RGB panorama, e.g. a procedural studio rig."""
+        pixels = np.array(rgb[::-1], dtype=np.float32, order="C", copy=True)
+        if pixels.ndim != 3 or pixels.shape[2] != 3 or pixels.shape[1] != 2 * pixels.shape[0]:
+            raise ValueError("Expected RGB equirectangular panorama with aspect ratio 2:1")
         if not np.isfinite(pixels).all():
             raise ValueError("Non-finite radiance in environment")
         np.clip(pixels, 0, 65504, out=pixels)

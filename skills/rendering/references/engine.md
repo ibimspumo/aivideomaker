@@ -110,6 +110,6 @@ Lege neue Varianten im Projekt als `materials.json` an. Alternativ oder zusätzl
 
 ## Ein anderes Format anbinden
 
-[renderer.h](../../../engine/native/renderer.h) beschreibt die Schnittstelle. [device.py](../../../engine/device.py) verwaltet einen dedizierten OpenGL-Kontext. Ein Adapter liefert Dreiecke mit Position, Normale und UV, Instanzen mit Transformation und Materialzeile sowie Kamera, Lichter und Zeit. Der [Town-Adapter](../../../formats/roblox-in-this-town/engine/native_projector.py) zeigt die Übergabe. Die Ausgabegröße ist im C++-Kern frei. Hochformat, Regiemarken, Sprache und FFmpeg-Export gehören zum jeweiligen Format.
+[renderer.h](../../../engine/native/renderer.h) beschreibt die Schnittstelle. [device.py](../../../engine/device.py) verwaltet einen dedizierten OpenGL-Kontext. Ein Adapter liefert Dreiecke mit Position, Normale und UV, Instanzen mit Transformation und Materialzeile sowie Kamera, Lichter und Zeit. Der [gemeinsame Adapter](../../../engine/projector.py) zeigt die Übergabe. Die Ausgabegröße ist im C++-Kern frei. Hochformat, Regiemarken, Sprache und FFmpeg-Export gehören zum jeweiligen Format.
 
 Standardtests laufen mit `uv run --locked python -m unittest discover -s tests`. Setze für die zusätzlichen GPU-Tests nach dem Build in PowerShell `$env:AV_GPU_TESTS='1'`. Die Tests prüfen unter anderem Lichtblocker, Sonnenrichtung, Kontakt, Zeitverlauf im Wasser und identische trockene Böden bei ein- und ausgeschaltetem Spiegelpass.

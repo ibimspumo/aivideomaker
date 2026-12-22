@@ -16,7 +16,7 @@ Wenn Kosten zur Entscheidung stehen, öffne `uv run --locked tools/eleven.py ope
 
 ## Den persönlichen Zugang erstellen
 
-1. Erkläre „Damit dein Rechner bei ElevenLabs sprechen darf, braucht er einen persönlichen Zugangscode. Auf der Seite heißt er API Key. Er ist so privat wie ein Passwort. Bitte schicke ihn mir nie.“
+1. Erkläre „Damit dein Rechner bei ElevenLabs sprechen darf, braucht er einen persönlichen Zugangscode. Auf der Seite heißt er API Key. Er ist so privat wie ein Passwort. Bitte füge ihn nie in den Chat ein.“
 2. Öffne mit `uv run --locked tools/eleven.py open keys` direkt die [Schlüsselverwaltung](https://elevenlabs.io/app/developers/api-keys). Falls der Browser nicht aufgeht, gib den anklickbaren Link aus. Falls die Oberfläche umleitet, nach dem Anmelden über **Developers** oder **MCP and API** zu **API Keys** gehen. Ein schon vorhandener, sicher gespeicherter Schlüssel mit passenden Rechten kann weiterverwendet werden.
 3. Zeige dem Nutzer diese kurzen Schritte. „Klicke auf **Create Key** oder **Create API Key**. Nenne den Schlüssel **AI Video Maker**. Lass **Restrict Key** eingeschaltet. Ändere nur diese Zeilen.“
 
@@ -27,6 +27,10 @@ Wenn Kosten zur Entscheidung stehen, öffne `uv run --locked tools/eleven.py ope
 | Sound Effects | Access | Eigene Geräusche erzeugen. Bei reiner Sprachnutzung weglassen. |
 
 Alle übrigen Berechtigungen bleiben auf **No Access**. Keine Schreibrechte für Stimmen, keine Kontoverwaltung und kein Zugriff auf den Verlauf. Ein freiwilliges Credit-Limit begrenzt den Verbrauch dieses Schlüssels.
+
+## Im privaten Eingabefeld oder Editor speichern
+
+Ist eine ausdrücklich private Eingabe für Zugangsdaten verfügbar und gewünscht, verwende sie. In T3 Code ist das `request_secret` mit `delivery: file`. Gib die [Schlüsselverwaltung](https://elevenlabs.io/app/developers/api-keys) als Link an. Verarbeite den Wert nur aus der übergebenen Datei in einem lokalen Befehl, ohne Ausgabe, Argumentwert oder Protokollierung. Prüfe, dass `.env` im Repo-Stamm ignoriert und keine Verknüpfung ist. Erhalte andere Einträge und aktualisiere nur `ELEVENLABS_API_KEY`. Gehe dann direkt zur Verbindungsprüfung. Ein normales Fragentool darf nur die Wahl des Verfahrens abfragen.
 
 ## Im Editor speichern
 

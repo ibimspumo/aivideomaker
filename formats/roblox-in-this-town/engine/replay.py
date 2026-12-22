@@ -3,7 +3,7 @@
 from race import *
 from room import room
 from PIL import Image, ImageDraw
-from video import cv
+from town_timing import cv
 from projector import look
 
 

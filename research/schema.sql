@@ -11,6 +11,13 @@ CREATE TABLE IF NOT EXISTS videos (
 CREATE TABLE IF NOT EXISTS concepts (
     concept TEXT, video TEXT REFERENCES videos, PRIMARY KEY(concept,video)
 );
+CREATE TABLE IF NOT EXISTS voice_profiles (
+    video TEXT PRIMARY KEY REFERENCES videos, source TEXT NOT NULL, lang TEXT,
+    seconds REAL NOT NULL CHECK(seconds > 0),
+    speech_share REAL CHECK(speech_share BETWEEN 0 AND 1),
+    first_speech REAL, pauses INTEGER, median_pause REAL, words INTEGER, wps REAL,
+    direction TEXT
+);
 CREATE TABLE IF NOT EXISTS metrics (
     video TEXT REFERENCES videos, at TEXT NOT NULL, source TEXT NOT NULL,
     views INTEGER CHECK(views >= 0), likes INTEGER CHECK(likes >= 0),

@@ -1,5 +1,5 @@
 from props import *
-from video import *
+from town_timing import *
 import random
 from functools import lru_cache
 

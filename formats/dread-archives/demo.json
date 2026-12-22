@@ -1,0 +1,76 @@
+{
+  "title": "Die letzte Fähre",
+  "shots": [
+    {
+      "scene": "bell", "seconds": 2.5,
+      "from": [270, 412, 1.12], "to": [270, 391, 1.55],
+      "lines": [[0.15, "Wenn es im *See* läutet,"]],
+      "cues": [[0.12, "bell", 1.15]]
+    },
+    {
+      "scene": "lake", "seconds": 2.5, "walk": [153,153], "boat": [570,435,0.74,501],
+      "from": [234,435,1.35], "to": [270,471,1.08],
+      "lines": [[0, "lösch sofort dein *Licht*."]],
+      "cues": [[0, "wake", 0.65]]
+    },
+    {
+      "scene": "dossier", "seconds": 3,
+      "name": "DER FÄHRMANN", "heading": "A K T E   /   0 7", "place": "STAUSEE   •   FALKENRIED",
+      "lines": [[0, "Sonst holt dich"], [1.2, "der *Fährmann*."]],
+      "cues": [[0, "sting", 0.64]]
+    },
+    {
+      "scene": "legend", "seconds": 5, "heading": "FALKENRIED    /    1958", "flood": true,
+      "from": [255,474,1.15], "to": [270,480,1],
+      "lines": [[0, "Als der Damm *brach*,"], [2, "fuhr er von Haus zu Haus."]],
+      "cues": [[0.35, "wake", 1.4]]
+    },
+    {
+      "scene": "legend", "seconds": 4, "heading": "DIE LETZTE FAHRT",
+      "from": [319,460,1.32], "to": [224,475,1.27],
+      "lines": [[0, "Jedes *Licht* bedeutete"], [2, "»Hier wartet noch jemand.«"]]
+    },
+    {
+      "scene": "bell", "seconds": 2.5,
+      "from": [270,440,1], "to": [270,379,1.32],
+      "lines": [[0, "Er *ertrank* beim letzten Haus."]],
+      "cues": [[0, "wake", 0.63]]
+    },
+    {
+      "scene": "lake", "seconds": 3.5, "walk": [-75,153],
+      "from": [239,457,1.14], "to": [211,450,1.25],
+      "lines": [[0, "Gestern stand ich"], [1.65, "allein auf dem *Steg*."]],
+      "cues": [[0.58,"step",0.7],[1.16,"step",0.8],[1.75,"step",0.85],[2.33,"step",0.94],[2.92,"step",1],[3.46,"step",0.95]]
+    },
+    {
+      "scene": "lake", "seconds": 2.5, "walk": [153,153], "boat": [620,457,0.69,495],
+      "from": [294,397,1.4], "to": [272,411,1.26],
+      "lines": [[0.47, "Da *läutete* es."]],
+      "cues": [[0.04, "bell", 1.18]]
+    },
+    {
+      "scene": "lake", "seconds": 3, "walk": [153,153], "out": 1.34,
+      "from": [209,376,2.38], "to": [206,383,2.91],
+      "lines": [[0, "Ich *pustete*. "], [1.88, "Die Flamme war aus."]],
+      "cues": [[1.05, "gust", 1.6]]
+    },
+    {
+      "scene": "lake", "seconds": 3, "walk": [153,153], "out": 0, "look": 1,
+      "boat": [463,720,0.69,495], "from": [331,380,1.7], "to": [266,370,1.76],
+      "lines": [[0.15, "Sein Boot trieb *vorbei*."], [2.4, ""]],
+      "cues": [[0, "wake", 0.87]]
+    },
+    {
+      "scene": "lake", "seconds": 3, "walk": [153,153], "out": 0, "look": 1, "reflection": true,
+      "from": [196,392,2.22], "to": [191,648,1.98],
+      "lines": [[0, "Dann sah ich *nach unten*."], [1.9, ""]],
+      "cues": [[1.53, "sting", 0.95]]
+    },
+    {
+      "scene": "lake", "seconds": 4.5, "walk": [153,153], "out": 0, "look": 1, "reflection": true,
+      "boat": [794,439,1.08,534], "from": [200,538,1.6], "to": [270,492,1.09],
+      "lines": [[0, "Mein *Spiegelbild*"], [1.52, "hatte nicht gepustet."], [3.65, ""]],
+      "cues": [[1.7, "wake", 1.25], [2.86, "bell", 1.15]]
+    }
+  ]
+}

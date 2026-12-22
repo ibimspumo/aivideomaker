@@ -5,6 +5,8 @@ description: Produziere vertikale In-this-town-Shorts mit eigenen Blockfiguren, 
 
 # In this town
 
+Nutze die [Schnittregie](references/production.md) und die [gemeinsame Produktionsabnahme](../production/SKILL.md).
+
 Arbeite im Repo mit der [Werkzeugkarte](../../formats/roblox-in-this-town/TOOLS.md). Die gemeinsame Quelle für Zeit, Posen, Untertitel und Geräusche ist `projects/<name>/edit.json`. Die Regie verwendet 30 Marken pro Sekunde, auch bei 60 fps. Die [C++-Engine](../rendering/references/engine.md) rendert standardmäßig in `high`. Roblox Studio wird nicht benötigt.
 
 ## Vor der ersten Pose
@@ -25,3 +27,9 @@ Arbeite im Repo mit der [Werkzeugkarte](../../formats/roblox-in-this-town/TOOLS.
 8. Prüfe den ersten kurzen Abschnitt als Bogen, dann in Bewegung. Achte auf Fußkontakt, Blickachsen, lesbare Silhouetten und den ersten Frame nach jedem Schnitt. Kontrolliere vor und nach Sprüngen und schnellen Gesichtswechseln auch halbe Marken im 60-fps-Export.
 9. Mische die [Sound-IDs](../sound-design/references/mix.md) aus dem lokalen Katalog direkt mit `town.py render --fetch`. Verwende für reine Tonänderungen `sound.py --remix` mit dem unveränderten vollen Schnitt. Halte die Originalbuttons und generierten Takes lokal.
 10. Prüfe die tatsächliche MP4 mit Bild, Sprache, Akzenten, Untertiteln, Loop und gegebenenfalls CTA. Berichte über fehlende Medien. Liefere die vereinbarte Fassung ohne automatisch etwas zu veröffentlichen.
+
+## Stimme und Pausen
+
+In sieben englischen Beispielen liegt der Median bei 2,60 erkannten Wörtern je Sekunde über die gesamte Laufzeit. Beim [Partyeinstieg](https://www.tiktok.com/@larpniverse/video/7707635922652630285) nimmt die schnelle Stimme zwischen etwa 2 und 4,5 s eine Pause für zwei Gruppen kurzer Rufe. Das höhere Tempo der drei früheren Werbefolgen ist eine eigene Variante. Starte mit `town`, sprich die Ausnahme in einem Zug, räume den Akzenten Platz ein und setze danach mit derselben Stimme fort.
+
+Prüfe `uv run --locked research.py --concept roblox-in-this-town voices` und die [Stimmenauswahl, Messgrenzen und Montage](../text-to-speech/references/casting.md). Alle Tempoangaben schließen die gesamte Laufzeit ein.

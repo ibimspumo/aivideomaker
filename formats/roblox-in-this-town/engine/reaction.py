@@ -1,6 +1,6 @@
 """Fast edition: performance inserts, lens moves and short, motivated comic accents."""
 
-from video import *
+from town_timing import *
 from room import room, plays
 from PIL import Image, ImageDraw
 

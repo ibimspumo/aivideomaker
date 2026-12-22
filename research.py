@@ -91,6 +91,24 @@ def save(db, concept, item):
         ),
     )
     db.execute("INSERT OR IGNORE INTO concepts VALUES(?,?)", (concept, key))
+    if "voice" in item:
+        profile = item["voice"]
+        db.execute(
+            """INSERT OR REPLACE INTO voice_profiles VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+            (
+                key,
+                profile["source"],
+                profile.get("lang"),
+                profile["seconds"],
+                profile.get("speech_share"),
+                profile.get("first_speech"),
+                profile.get("pauses"),
+                profile.get("median_pause"),
+                profile.get("words"),
+                profile.get("wps"),
+                profile.get("direction"),
+            ),
+        )
     for m in item.get("metrics", []):
         db.execute(
             """INSERT INTO metrics VALUES(?,?,?,?,?,?)
@@ -193,6 +211,8 @@ def main():
     parser.add_argument("--concept", default=DEFAULT)
     sub = parser.add_subparsers(dest="action", required=True)
     sub.add_parser("init")
+    sub.add_parser("concepts", help="Count original sources and observations by format")
+    sub.add_parser("voices", help="Local speech measurements and listening notes")
     sub.add_parser("list")
     sound = sub.add_parser("sounds", help="Find a sound by cue, moment, tag or ID")
     sound.add_argument("term", nargs="?", default="")
@@ -211,6 +231,9 @@ def main():
     with closing(connect(args.db)) as db, db:
         if args.action == "init" or not db.execute("SELECT 1 FROM videos LIMIT 1").fetchone():
             seed(db)
+        if args.action == "init":
+            print(args.db, db.execute("SELECT count(*) FROM videos").fetchone()[0], "videos")
+            return
         if args.action == "urls":
             links = original_urls(db, args.concept)
             if not links:
@@ -234,7 +257,18 @@ def main():
         if args.action == "import":
             for path in args.files:
                 load_file(db, args.concept, path)
-        if args.action == "sounds":
+        if args.action == "concepts":
+            rows = db.execute(
+                """SELECT concept, count(DISTINCT video) AS videos, count(e.kind) AS observations
+                FROM concepts LEFT JOIN events e USING(video) GROUP BY concept ORDER BY concept"""
+            )
+        elif args.action == "voices":
+            rows = db.execute(
+                """SELECT p.*,v.url FROM voice_profiles p JOIN videos v USING(video)
+                JOIN concepts USING(video) WHERE concept=? ORDER BY direction IS NULL,video""",
+                (args.concept,),
+            )
+        elif args.action == "sounds":
             rows = sounds(db, args.term, args.limit)
         elif args.action == "find":
             rows = find(db, args.concept, args.term, args.limit)
