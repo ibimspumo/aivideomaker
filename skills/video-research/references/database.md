@@ -1,12 +1,12 @@
 # Recherchedaten für Videoformate
 
-Für neue Daten nutze [study.py](../study.py) mit dem [Recherche-Skill](../skills/video-research/SKILL.md). Der Workflow verbindet Beschaffung, SQLite, VTT-Import, optionale Spracherkennung und Bildwechselanalyse. Die Befehle unten sind für die direkte Arbeit mit SQLite und bestehenden Exporten gedacht. Das Hilfsprogramm `research.py info` ist für externe Dateien mit einem gemeinsamen Abrufzeitpunkt vorgesehen.
+Für neue Daten nutze [study.py](../../../study.py) mit dem [Recherche-Skill](../SKILL.md). Der Workflow verbindet Beschaffung, SQLite, VTT-Import, optionale Spracherkennung und Bildwechselanalyse. Die Befehle unten sind für die direkte Arbeit mit SQLite und bestehenden Exporten gedacht. Das Hilfsprogramm `research.py info` ist für externe Dateien mit einem gemeinsamen Abrufzeitpunkt vorgesehen.
 
-`uv run --locked research.py init` erzeugt die SQLite-Datenbank unter `projects/research.sqlite` und liest die kuratierten Quellen aller Formate ein. Sie läuft auch mit Python 3.11 ohne zusätzliche Pakete. Im Repo werden [Quelldaten je Format](../formats/roblox-in-this-town/research/references.jsonl) und [Schema](schema.sql) versioniert. So bleiben Änderungen prüfbar und ein neuer Checkout enthält keine privaten Transkripte oder Kommentarsammlungen.
+`uv run --locked research.py init` erzeugt die SQLite-Datenbank unter `projects/research.sqlite` und liest die kuratierten Quellen aller Formate ein. Sie läuft auch mit Python 3.11 ohne zusätzliche Pakete. Im Repo werden [Quelldaten je Format](../../../formats/roblox-in-this-town/research/references.jsonl) und [Schema](../../../research/schema.sql) versioniert. So bleiben Änderungen prüfbar und ein neuer Checkout enthält keine privaten Transkripte oder Kommentarsammlungen.
 
 ## Meme-Sounds finden
 
-`uv run --locked research.py sounds` listet den [Soundkatalog](sounds.jsonl). Filtere zum Beispiel mit `sounds kevin`, `sounds impact --limit 5` oder `sounds bremsen`. Jede Zeile enthält einen Button-Link, eine dauerhafte ID, den Moment und einen Einsatzvorschlag. Die Tabelle `sounds` bleibt getrennt von den Videoquellen. Verwende die ID direkt in der [Tonspur](../docs/SOUND.md).
+`uv run --locked research.py sounds` listet den [Soundkatalog](../../../research/sounds.jsonl). Filtere zum Beispiel mit `sounds kevin`, `sounds impact --limit 5` oder `sounds bremsen`. Jede Zeile enthält einen Button-Link, eine dauerhafte ID, den Moment und einen Einsatzvorschlag. Die Tabelle `sounds` bleibt getrennt von den Videoquellen. Verwende die ID direkt in der [Tonspur](../../sound-design/references/mix.md).
 
 ## Ein Beispiel finden
 
@@ -39,7 +39,7 @@ uv run --locked research.py --concept roblox-in-this-town urls -o projects/vergl
 uv run --locked --extra research study.py projects/vergleich-02 --concept roblox-in-this-town -- --urls projects/vergleich-02/quellen.txt --limit 200 --comments 20 --subs en --refresh
 ```
 
-Für eine neue Sichtung nur der beiden [Making-of-Videos](rendering.jsonl) nutze `--concept rendering`. Mit `uv run --locked research.py --concept rendering find lighting` findest du die überprüften Stellen zur Lichtsetzung. Für die erneute Bildanalyse einer einzelnen Quelle nutze den Link mit `--url` und bei Bedarf `--video` gemäß der [Anleitung](../skills/video-research/references/acquisition.md).
+Für eine neue Sichtung nur der beiden [Making-of-Videos](../../../research/rendering.jsonl) nutze `--concept rendering`. Mit `uv run --locked research.py --concept rendering find lighting` findest du die überprüften Stellen zur Lichtsetzung. Für die erneute Bildanalyse einer einzelnen Quelle nutze den Link mit `--url` und bei Bedarf `--video` gemäß der [Anleitung](acquisition.md).
 
 ## Neue Studie importieren
 

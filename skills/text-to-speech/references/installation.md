@@ -1,117 +1,48 @@
-# Installation
+# Konto und Zugang für ElevenLabs
 
-## CLI (Recommended)
+Nutze diese Anleitung für die optionale Verbindung in [SETUP.md](../../../SETUP.md). Führe die Befehle selbst im Projektordner aus. Erkläre immer nur den gerade nötigen Schritt. Setze nach einer Bestätigung mit dem nächsten Schritt fort. Bleibe bei Problemen an der betroffenen Stelle. „Später“ ist immer möglich.
 
-The ElevenLabs CLI is the fastest way to call the API from the terminal or scripts.
+## Vorhandenen Zugang übernehmen
 
-```bash
-# npm (any platform with Node.js)
-npm install -g @elevenlabs/cli
-```
+`uv run --locked tools/eleven.py status` erkennt einen Eintrag in der lokalen `.env` oder einen bereits eingerichteten Zugang über `ELEVENLABS_API_KEY`. Bei `configured` und gewünschter Verbindung direkt zu „Verbindung prüfen“. Ein vorhandener Browser-Login allein stellt keine Verbindung mit dem lokalen Projekt her.
 
-```bash
-# macOS / Linux (Homebrew)
-brew install elevenlabs/tap/elevenlabs
-```
+## Konto und Kosten erklären
 
-```powershell
-# Windows (Scoop)
-scoop bucket add elevenlabs https://github.com/elevenlabs/scoop-bucket
-scoop install elevenlabs
-```
+Sage in einfachen Worten „ElevenLabs kann Text vorlesen und Geräusche machen. Beim Erzeugen wird Guthaben verbraucht. Zum Ausprobieren gibt es ein kostenloses Kontingent. Wenn es aufgebraucht ist oder du eine kostenpflichtige Stimme möchtest, kann ein bezahlter Tarif nötig sein. Wir kaufen jetzt nichts.“
 
-```bash
-# Shell installer (any platform)
-curl --proto '=https' --tlsv1.2 -LsSf https://github.com/elevenlabs/cli/releases/latest/download/elevenlabs-cli-installer.sh | sh
-```
+Bei einem neuen Konto öffne mit `uv run --locked tools/eleven.py open signup` die [Registrierung](https://elevenlabs.io/app/sign-up) im Standardbrowser. Erkläre „Melde dich zum Beispiel mit Google oder deiner E-Mail an. Bestätige deine E-Mail, falls du dazu aufgefordert wirst.“ Frage danach im Fragentool „Bist du angemeldet?“ mit „Ja“, „Ich brauche Hilfe“ und „Später“. Bei bestehendem Konto öffne direkt die Schlüsselverwaltung. Bei einer Anmeldeaufforderung dort bleibt der Nutzer im eigenen Browser.
 
-Authenticate with either:
+Wenn Kosten zur Entscheidung stehen, öffne `uv run --locked tools/eleven.py open pricing` und lies die [aktuellen Tarife](https://elevenlabs.io/pricing/api). Vergleiche den regulären Betrag, Abrechnungszeitraum und Leistungsumfang. Weise darauf hin, dass Bibliotheksstimmen im kostenlosen API-Tarif eingeschränkt sind. Für gewerbliche Nutzung die [Tarifbedingungen](https://elevenlabs.io/pricing) prüfen. Der Nutzer wählt und bestätigt einen Kauf selbst. Eine lokale Installation und der Grafiktest brauchen kein Abo.
 
-```bash
-# Option 1: Environment variable (picked up automatically)
-export ELEVENLABS_API_KEY="your-api-key"
+## Den persönlichen Zugang erstellen
 
-# Option 2: OAuth login (stores credentials in the OS keyring)
-elevenlabs auth login
-```
+1. Erkläre „Damit dein Rechner bei ElevenLabs sprechen darf, braucht er einen persönlichen Zugangscode. Auf der Seite heißt er API Key. Er ist so privat wie ein Passwort. Bitte schicke ihn mir nie.“
+2. Öffne mit `uv run --locked tools/eleven.py open keys` direkt die [Schlüsselverwaltung](https://elevenlabs.io/app/developers/api-keys). Falls der Browser nicht aufgeht, gib den anklickbaren Link aus. Falls die Oberfläche umleitet, nach dem Anmelden über **Developers** oder **MCP and API** zu **API Keys** gehen. Ein schon vorhandener, sicher gespeicherter Schlüssel mit passenden Rechten kann weiterverwendet werden.
+3. Zeige dem Nutzer diese kurzen Schritte. „Klicke auf **Create Key** oder **Create API Key**. Nenne den Schlüssel **AI Video Maker**. Lass **Restrict Key** eingeschaltet. Ändere nur diese Zeilen.“
 
-## JavaScript / TypeScript
+| Einstellung in ElevenLabs | Auswahl | Zweck |
+| --- | --- | --- |
+| Text to Speech | Access | Text sprechen |
+| Voices | Read | Verbindung prüfen und Stimmen auswählen |
+| Sound Effects | Access | Eigene Geräusche erzeugen. Bei reiner Sprachnutzung weglassen. |
 
-```bash
-npm install @elevenlabs/elevenlabs-js
-```
+Alle übrigen Berechtigungen bleiben auf **No Access**. Keine Schreibrechte für Stimmen, keine Kontoverwaltung und kein Zugriff auf den Verlauf. Ein freiwilliges Credit-Limit begrenzt den Verbrauch dieses Schlüssels.
 
-> **Important:** Always use `@elevenlabs/elevenlabs-js`. The old `elevenlabs` npm package (v1.x) is deprecated and should not be used.
+## Im Editor speichern
 
-```javascript
-import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
+Öffne **vor dem letzten Klick auf Create Key** mit `uv run --locked tools/eleven.py edit` die lokale, von Git ignorierte `.env` direkt im Editor. Unter Windows öffnet sich Notepad, auf anderen unterstützten Desktops ein einfacher Texteditor. Fehlt ein Editor, öffne die bereits angelegte Datei in einem lokal verfügbaren einfachen Texteditor. Der Nutzer braucht keinen Dateinamen einzugeben. Die Datei enthält den Zugang im Klartext und bleibt auf dem Rechner. Zeige ihren Inhalt nie im Chat und verwende dafür keine Bildschirmaufnahme.
 
-// Option 1: Environment variable (recommended)
-// Set ELEVENLABS_API_KEY in your environment
-const client = new ElevenLabsClient();
+Sage „Klicke jetzt auf **Create Key** und dann auf **Copy**. Den vollständigen Code siehst du nur einmal. Im geöffneten Editor markiere nur das Wort **HIER_EINFUEGEN** und füge den Code mit **Strg+V** ein. Lass das Gleichheitszeichen stehen. Speichere mit **Strg+S** und schließe das Fenster.“ Auf dem Mac stattdessen **⌘V** und **⌘S**. Bei einer schon vorhandenen Zeile ersetze nur den Wert rechts von `ELEVENLABS_API_KEY=`. Keine anderen Zeilen verändern.
 
-// Option 2: Pass directly
-const client = new ElevenLabsClient({ apiKey: "your-api-key" });
-```
+Frage im eingebauten Fragentool „Hast du die Datei gespeichert?“ mit „Gespeichert“, „Ich sehe kein Fenster“, „Ich brauche Hilfe“ und „Später“. Keine Eingabe des Codes in einem Fragefeld. Bei Problemen frage nur nach dem sichtbaren Schritt. Bei Verlust des einmal angezeigten Codes einen neuen Schlüssel anlegen. Bei versehentlicher Offenlegung den Nutzer auf das Sperren und Ersetzen des betroffenen Schlüssels hinweisen. [Anleitung von ElevenLabs](https://elevenlabs.io/docs/help-center/technical/how-do-i-authorize-myself-using-an-api-key)
 
-### Migrating from deprecated packages
+## Verbindung prüfen
 
-If you have old packages installed, remove them:
+Führe nach Bestätigung `uv run --locked tools/eleven.py check` aus. Dieser Test liest nur eine Seite der [Stimmenliste](https://elevenlabs.io/docs/api-reference/voices/search) und gibt keine Kontoinhalte aus. Er erzeugt keine Audiodatei.
 
-```bash
-# Remove deprecated packages
-npm uninstall elevenlabs
+- `voices_read_ok` bedeutet, dass die Stimmenabfrage gelungen ist. Das bestätigt keine Generierungsrechte oder verfügbaren Credits.
+- Bei `missing` oder `check_paste` den Editor erneut öffnen, die eine Zeile erklären und das Speichern bestätigen lassen. Bei `duplicate_entry` soll der Nutzer die doppelte Schlüsselzeile im Editor bereinigen. Bei `save_as_utf8` die Datei als UTF-8 speichern.
+- Bei `permission_missing` über **… → Edit** das Leserecht für **Voices** prüfen. Bei `key_rejected` oder `access_denied` die Aktivierung und den kopierten Wert prüfen. Kein pauschales Freigeben aller Rechte.
+- Bei `connection_failed`, `try_later` oder `api_error` die Datei unverändert lassen. Später erneut versuchen. Bei `unsafe_env_path` keine verknüpfte Datei verändern. Bei `open_manually` den zurückgegebenen Link anklickbar anbieten.
 
-# Install the current packages
-npm install @elevenlabs/elevenlabs-js
-```
-
-**Import changes:**
-```javascript
-// OLD (deprecated)
-import { ElevenLabsClient } from "elevenlabs";
-
-// NEW (current)
-import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
-```
-
-## Python
-
-```bash
-pip install elevenlabs
-```
-
-```python
-from elevenlabs import ElevenLabs
-
-# Option 1: Environment variable (recommended)
-# Set ELEVENLABS_API_KEY in your environment
-client = ElevenLabs()
-
-# Option 2: Pass directly
-client = ElevenLabs(api_key="your-api-key")
-```
-
-## CLI Usage
-
-Once installed and authenticated, no headers or keys are needed on the command line:
-
-```bash
-elevenlabs text-to-speech convert --voice-id JBFqnCBsd6RMkjVDRZzb \
-  --text "Hello world" --model-id eleven_v4 --output output.mp3
-```
-
-## Getting an API Key
-
-Run `npx -y @elevenlabs/cli@latest onboard init` from the app's folder and follow what it prints: it signs the user in and stores a key for the project. For an existing key that stopped working or was issued by an administrator, use the `setup-api-key` skill. To do it by hand instead:
-
-1. Sign up at [elevenlabs.io](https://elevenlabs.io)
-2. Go to [API Keys](https://elevenlabs.io/app/settings/api-keys)
-3. Click **Create API Key**
-4. Copy and store securely
-
-## Environment Variables
-
-| Variable | Description |
-|----------|-------------|
-| `ELEVENLABS_API_KEY` | Your ElevenLabs API key (required) |
+Sage zum Abschluss entweder „Die Verbindung funktioniert. Wir haben noch keine Aufnahme erzeugt.“ oder beschreibe knapp den offenen Schritt. Danach zurück zum Abschluss von [SETUP.md](../../../SETUP.md).

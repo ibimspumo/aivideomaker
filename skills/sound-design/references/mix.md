@@ -1,6 +1,6 @@
 # Ton für eine Folge
 
-Plane die Stimme vor der Animation. Lege danach pro Pointe einen präzisen Sound auf den Blick, Aufprall oder Schnitt. Suche im [Meme-Katalog](../research/sounds.jsonl) nach Einsatzmoment oder Stichwort. Die ID bleibt über Folgen hinweg gleich. Für eigene Geräusche oder ein [ElevenLabs-Voiceover](../skills/text-to-speech/SKILL.md) kannst du fertige Audiodateien im Projekt ablegen. Der Mixer selbst tätigt keine kostenpflichtigen Aufrufe.
+Plane die Stimme vor der Animation. Lege danach pro Pointe einen präzisen Sound auf den Blick, Aufprall oder Schnitt. Suche im [Meme-Katalog](../../../research/sounds.jsonl) nach Einsatzmoment oder Stichwort. Die ID bleibt über Folgen hinweg gleich. Für eigene Geräusche oder ein [ElevenLabs-Voiceover](../../text-to-speech/SKILL.md) kannst du fertige Audiodateien im Projekt ablegen. Der Mixer selbst tätigt keine kostenpflichtigen Aufrufe.
 
 ## Ein erster Test
 

@@ -1,7 +1,11 @@
 # AI Video Maker
 
-- Antworte in der Sprache des Nutzers. Lies beim Einrichten oder Produzieren zuerst `projects/profile.md` und das gewählte lokale Projekt, soweit vorhanden. Frage fehlende Entscheidungen gebündelt über das eingebaute Fragentool ab, sonst kurz im Chat. Speichere Serieneinstellungen im lokalen Profil, die Folge unter `projects/<name>/`.
-- Kläre Format, Idee, freie Story oder Werbung, Sprache für Stimme und Text und bei Werbung Ziel, Material und CTA. Standard sind [In this town](skills/roblox-in-this-town/SKILL.md), ElevenLabs als vorgeschlagene Stimme und [Meme-Sounddesign](skills/sound-design/SKILL.md). Eigene Aufnahme oder stumme Probe sind möglich. Keine kostenpflichtigen Aufrufe, Uploads oder Veröffentlichungen ohne passenden Auftrag.
-- Für die Ersteinrichtung prüfe Git, uv, FFmpeg, ffprobe, C++17-Compiler und OpenGL 4.3. Richte fehlende Werkzeuge im erlaubten Umfang ein. Führe `uv sync --locked`, `uv run --locked research.py init` und `uv run --locked town.py sheet --width 270` aus. Der erste Bildaufruf baut die [C++-Engine](engine/README.md). Prüfe die Vorschau. Behalte vorhandene Versionen mit `-o`. Bei fehlendem OpenGL mit Story und Schnittliste fortfahren und den Blocker nennen.
-- Verwende den Format-Skill und seine [Werkzeugkarte](formats/roblox-in-this-town/TOOLS.md). Prüfe vorhandene Rollen und Aktionen mit `town.py catalog`. C++ mit `high` ist Standard, `draft` für Proben und `legacy` nur als expliziter Kompatibilitätsmodus. Vergleiche bei Licht und PBR dieselbe Marke. Liefere bei konkretem Auftrag bis zur gewünschten Abgabe.
-- Nutze für Ideen zuerst [SQLite](research/README.md), für Studien und Skill-Verbesserungen [Video-Recherche](skills/video-research/SKILL.md). Halte Downloads, Transkripte, Kommentare, Audio, persönliche Daten und Schlüssel lokal.
+Antworte in der Sprache des Nutzers. Lies beim Einrichten oder Produzieren zuerst `projects/profile.md` und das gewählte lokale Projekt, soweit vorhanden. Frage fehlende Entscheidungen über das eingebaute Fragentool ab, ersatzweise kurz im Chat. Halte Antworten im lokalen Profil und Briefings in `projects/<name>/` fest. Keine Zugangsdaten im Chat oder Profil. Halte Downloads, Audio, Kommentare und Transkripte lokal. Keine kostenpflichtigen Aufrufe, Uploads oder Veröffentlichungen ohne passenden Auftrag.
+
+Lade je nach Auftrag nur die benötigten Anleitungen.
+
+- **Einrichtung oder Reparatur** → [SETUP.md](SETUP.md). Ende nach geprüfter Bildvorschau und Verbindungsstatus. Keine Storyfragen und kein erstes Video.
+- **Videoauftrag** → [In this town](skills/roblox-in-this-town/SKILL.md) und [Werkzeugkarte](formats/roblox-in-this-town/TOOLS.md). Kläre gebündelt Idee, freie Story oder Werbung, Sprache für Stimme und Text, bei Werbung auch Ziel, Material und CTA. Prüfe `town.py catalog`. Liefere bis zur vereinbarten Abgabe.
+- **Ideen, Studien und Skill-Verbesserungen** → [Video-Recherche](skills/video-research/SKILL.md). Für Ideen zuerst lokale Quellen mit Zeitmarken prüfen.
+- **Bild, Licht und Material** → [Rendering](skills/rendering/SKILL.md). C++ mit `high` ist Standard, `draft` für Proben. Gleiche Marken vergleichen. `legacy` nur explizit.
+- **Ton** → [Meme-Sounddesign](skills/sound-design/SKILL.md) und bei Bedarf [ElevenLabs](skills/text-to-speech/SKILL.md). Eigene Aufnahme oder stumm bleibt möglich.

@@ -2,7 +2,7 @@
 
 Die Szene liefert Modelle, Kamera und Licht. Die Engine berechnet die Bilder auf der GPU. Du kannst dieselbe Animation zuerst als Entwurf prüfen und später mit aufwendigerem Licht ausgeben. Das Format behält seine eigenen Figuren, Bewegungen und Schnittmarken.
 
-![Links im jeweiligen Paar der Entwurf, rechts die ausgearbeitete Lichtsetzung](../docs/lighting.jpg)
+![Links im jeweiligen Paar der Entwurf, rechts die ausgearbeitete Lichtsetzung](../../../docs/lighting.jpg)
 
 Auf dem Weg steht die Sonne hinter dem Läufer. In der Gasse werfen warme und kühle Lampen eigene Schatten. Die Reflexionen enden an den Rändern der Pfützen. Beide Beispiele kommen ohne externes Lichtpanorama aus.
 
@@ -27,9 +27,9 @@ uv run --locked python engine/softboxes.py output/atelier.hdr
 uv run --locked town.py render formats/roblox-in-this-town/materials --scenes --look high --environment output/atelier.hdr --set lamp_scattering=0 --set scattering=0 --set exposure=-0.38 --width 1080 -o output/atelier.mp4
 ```
 
-- [Obstgarten](../formats/roblox-in-this-town/sunlight/scenes.py) zeigt vier Sekunden Gegenlicht durch Baumkronen. Für den Bildvergleich `still --start 83` verwenden.
-- [Regengasse](../formats/roblox-in-this-town/showcase/scenes.py) zeigt sechs Sekunden unter einem Schirm. Bei Marke 102 sind Schatten von Schirm und Laternen gut sichtbar. [Partikel](particles.md) lassen sich mit einem festen Seed reproduzieren, auch beim Rückwärtsspringen und für Zwischenbilder.
-- [Atelier](../formats/roblox-in-this-town/materials/scenes.py) zeigt vier Sekunden Materialvergleich. Oben stehen von links nach rechts Stahl, Messing, Keramik, Seide und Gummi. Vorne siehst du die Kamera mit klarer Linse und ein Wasserbecken. Der [Generator](softboxes.py) berechnet das Lichtpanorama der Softboxen lokal.
+- [Obstgarten](../../../formats/roblox-in-this-town/sunlight/scenes.py) zeigt vier Sekunden Gegenlicht durch Baumkronen. Für den Bildvergleich `still --start 83` verwenden.
+- [Regengasse](../../../formats/roblox-in-this-town/showcase/scenes.py) zeigt sechs Sekunden unter einem Schirm. Bei Marke 102 sind Schatten von Schirm und Laternen gut sichtbar. [Partikel](particles.md) lassen sich mit einem festen Seed reproduzieren, auch beim Rückwärtsspringen und für Zwischenbilder.
+- [Atelier](../../../formats/roblox-in-this-town/materials/scenes.py) zeigt vier Sekunden Materialvergleich. Oben stehen von links nach rechts Stahl, Messing, Keramik, Seide und Gummi. Vorne siehst du die Kamera mit klarer Linse und ein Wasserbecken. Der [Generator](../../../engine/softboxes.py) berechnet das Lichtpanorama der Softboxen lokal.
 
 ## Welche Stufe passt?
 
@@ -42,7 +42,7 @@ uv run --locked town.py render formats/roblox-in-this-town/materials --scenes --
 | `cinema` | Tiefenschärfe, Spiegelpass für markierte Flächen und stärkere Lampen |
 | `high` | Standard, zusätzlich Schatten für die ersten vier Punktlichter, Lichtstreuung, Bodenkontakt, filmische Tonkurve und weniger Umgebungslicht |
 
-Die Reihenfolge lautet Preset, flache JSON-Datei unter `--settings`, wiederholbare `--set name=wert` und zuletzt `--ss`. Werte sind JSON-Zahlen oder `true` und `false`. [Vollständige Vorgaben und Grenzen](looks.py)
+Die Reihenfolge lautet Preset, flache JSON-Datei unter `--settings`, wiederholbare `--set name=wert` und zuletzt `--ss`. Werte sind JSON-Zahlen oder `true` und `false`. [Vollständige Vorgaben und Grenzen](../../../engine/looks.py)
 
 ```sh
 uv run --locked town.py still --look high --set sun_azimuth=-65 --set sun_elevation=21 --set scattering=0.25 --set dof=false -o output/abend.png
@@ -76,11 +76,11 @@ Die ersten zehn Punktlichter werden ausgewertet. `light` erwartet X, Y, Z, sRGB-
 | Oberflächen | `textures`, `reflections`, `reflection_strength`, `plane_y` sowie optional `environment_strength` und `environment_rotation` in Grad |
 | Auflösung | `ss` von 1 bis 4 multipliziert beide Bildachsen. Bei knapper GPU zuerst auf 1 setzen und die Anzahl der Lampenschatten reduzieren. |
 
-Optional akzeptiert `--environment` ein 2:1-Panorama, etwa lineares Radiance HDR oder sRGB-PNG. Es liefert die diffuse Umgebungsbeleuchtung über neun Koeffizienten und Glanz über raue, gefilterte Spiegelrichtungen. Der sichtbare Himmel bleibt separat. Für Außenaufnahmen zunächst eine klare Licht- und Schattenseite komponieren. [Lichtreferenz ab 6:50](https://www.youtube.com/watch?v=tLwUxViXynU&t=410s) und [Beobachtungen mit Zeitmarken](../research/rendering.jsonl).
+Optional akzeptiert `--environment` ein 2:1-Panorama, etwa lineares Radiance HDR oder sRGB-PNG. Es liefert die diffuse Umgebungsbeleuchtung über neun Koeffizienten und Glanz über raue, gefilterte Spiegelrichtungen. Der sichtbare Himmel bleibt separat. Für Außenaufnahmen zunächst eine klare Licht- und Schattenseite komponieren. [Lichtreferenz ab 6:50](https://www.youtube.com/watch?v=tLwUxViXynU&t=410s) und [Beobachtungen mit Zeitmarken](../../../research/rendering.jsonl).
 
 ## Materialien kombinieren
 
-Die [Bibliothek](materials.json) enthält `plastic`, `plastic_gloss`, `metal`, `steel`, `brass`, `cloth`, `fabric`, `silk`, `rubber`, `ceramic`, `timber`, `road`, `asphalt`, `clear_glass`, `water` und `puddle`. Der ältere Kanal `glass` dient weiterhin als stilisierte Fensterfläche. Wähle für Lichtdurchlass `clear_glass`. Die Grundfarbe sitzt an der jeweiligen Instanz.
+Die [Bibliothek](../../../engine/materials.json) enthält `plastic`, `plastic_gloss`, `metal`, `steel`, `brass`, `cloth`, `fabric`, `silk`, `rubber`, `ceramic`, `timber`, `road`, `asphalt`, `clear_glass`, `water` und `puddle`. Der ältere Kanal `glass` dient weiterhin als stilisierte Fensterfläche. Wähle für Lichtdurchlass `clear_glass`. Die Grundfarbe sitzt an der jeweiligen Instanz.
 
 ```python
 n = w.root
@@ -110,6 +110,6 @@ Lege neue Varianten im Projekt als `materials.json` an. Alternativ oder zusätzl
 
 ## Ein anderes Format anbinden
 
-[renderer.h](native/renderer.h) beschreibt die Schnittstelle. [device.py](device.py) verwaltet einen dedizierten OpenGL-Kontext. Ein Adapter liefert Dreiecke mit Position, Normale und UV, Instanzen mit Transformation und Materialzeile sowie Kamera, Lichter und Zeit. Der [Town-Adapter](../formats/roblox-in-this-town/engine/native_projector.py) zeigt die Übergabe. Die Ausgabegröße ist im C++-Kern frei. Hochformat, Regiemarken, Sprache und FFmpeg-Export gehören zum jeweiligen Format.
+[renderer.h](../../../engine/native/renderer.h) beschreibt die Schnittstelle. [device.py](../../../engine/device.py) verwaltet einen dedizierten OpenGL-Kontext. Ein Adapter liefert Dreiecke mit Position, Normale und UV, Instanzen mit Transformation und Materialzeile sowie Kamera, Lichter und Zeit. Der [Town-Adapter](../../../formats/roblox-in-this-town/engine/native_projector.py) zeigt die Übergabe. Die Ausgabegröße ist im C++-Kern frei. Hochformat, Regiemarken, Sprache und FFmpeg-Export gehören zum jeweiligen Format.
 
 Standardtests laufen mit `uv run --locked python -m unittest discover -s tests`. Setze für die zusätzlichen GPU-Tests nach dem Build in PowerShell `$env:AV_GPU_TESTS='1'`. Die Tests prüfen unter anderem Lichtblocker, Sonnenrichtung, Kontakt, Zeitverlauf im Wasser und identische trockene Böden bei ein- und ausgeschaltetem Spiegelpass.

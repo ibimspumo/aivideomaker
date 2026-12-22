@@ -1,6 +1,6 @@
 # Partikel in Weltkoordinaten
 
-[particles.py](particles.py) liefert Posen zu einem beliebigen Zeitpunkt in Sekunden. Ein Emitter speichert die Startbedingungen. Das Format entscheidet, ob ein Partikel als Lichtspur, Blatt oder Wassertropfen gezeichnet wird. Das System benötigt keine externe Bibliothek.
+[particles.py](../../../engine/particles.py) liefert Posen zu einem beliebigen Zeitpunkt in Sekunden. Ein Emitter speichert die Startbedingungen. Das Format entscheidet, ob ein Partikel als Lichtspur, Blatt oder Wassertropfen gezeichnet wird. Das System benötigt keine externe Bibliothek.
 
 ```python
 from engine.particles import Emitter
@@ -21,4 +21,4 @@ def draw(n, frame, fps):
 - `rain` und `spark` liefern Position und Spur bis zur vorherigen Position im Abstand `shutter` in Sekunden. `leaf` und `dust` liefern zusätzlich einen Rotationswinkel je Achse in Grad. Die Größen und Beschleunigungen der Vorgaben sind auf Figuren von etwa fünf Welteinheiten Höhe abgestimmt.
 - Am horizontalen Boden `ground` endet die Flugbahn. Für Regen akzeptiert `sample(seconds, water, covered)` zwei optionale Funktionen. `water(x,z)` liefert null auf trockener Fläche und im Wasser den Abstand zum nächsten Ufer. Nur dort bilden sich `splash` und `ring`. `covered(x,z)` blendet ganze Flugbahnen mit geschütztem Auftreffpunkt aus. Das ist eine horizontale Maske für ein Dach oder einen Schirm. Es gibt keine allgemeine Kollision mit beliebigen Objekten.
 
-Die [Regenszene](../formats/roblox-in-this-town/showcase/scenes.py) enthält eine vollständige Anbindung. Die Pfützen verwenden dieselben Polygone für Geometrie und Randabstand. In einer Projektkopie kann der Shot in `edit.json` statt `rain` auch `dust`, `leaves`, `sparks` oder `clear` heißen. Der Aufruf erfolgt mit `--scenes`. Die Kamera und die Figuren bleiben dabei gleich. Die Regiemarken dieser Szene werden auch bei 60-fps-Ausgabe immer durch 30 geteilt.
+Die [Regenszene](../../../formats/roblox-in-this-town/showcase/scenes.py) enthält eine vollständige Anbindung. Die Pfützen verwenden dieselben Polygone für Geometrie und Randabstand. In einer Projektkopie kann der Shot in `edit.json` statt `rain` auch `dust`, `leaves`, `sparks` oder `clear` heißen. Der Aufruf erfolgt mit `--scenes`. Die Kamera und die Figuren bleiben dabei gleich. Die Regiemarken dieser Szene werden auch bei 60-fps-Ausgabe immer durch 30 geteilt.

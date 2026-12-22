@@ -2,7 +2,7 @@
 
 Alle Befehle im Repo-Stamm. `uv run --locked` kann in einer eingerichteten Umgebung durch deren Python ersetzt werden, unter Windows etwa `.venv/Scripts/python.exe`. Der erste Bildaufruf baut den C++17-Renderer und braucht OpenGL 4.3. Für Ton und Videos wird FFmpeg benötigt.
 
-Beginne mit `uv run --locked town.py catalog`. Die [Vorlage](performance.json) kombiniert [Aktionen, Mimik und Kamera](PERFORMANCE.md) mit [Soundmarken](../../docs/SOUND.md). Bearbeite die lokale `edit.json`. Für die frühere Demo wähle bei `new` zusätzlich `--template classic`.
+Beginne mit `uv run --locked town.py catalog`. Die [Vorlage](performance.json) kombiniert [Aktionen, Mimik und Kamera](PERFORMANCE.md) mit [Soundmarken](../../skills/sound-design/references/mix.md). Bearbeite die lokale `edit.json`. Für die frühere Demo wähle bei `new` zusätzlich `--template classic`.
 
 ```sh
 uv run --locked town.py new projects/story
@@ -15,7 +15,7 @@ Ohne Projekt nutzen `sheet` und `render` die [Demo](demo.json). `sheet` zeigt ac
 
 ## Licht und Material
 
-Standard ist C++ mit `high`. Für eine Probe genügt `--look draft`. Bei fehlendem Compiler ist `--look legacy` ein ausdrücklicher Ausweichweg. Für einen erneuten Build `uv run --locked python engine/build.py` verwenden. [Einrichtung, Lichtquellen und Materialwerte](../../engine/README.md) · [Partikel](../../engine/particles.md)
+Standard ist C++ mit `high`. Für eine Probe genügt `--look draft`. Bei fehlendem Compiler ist `--look legacy` ein ausdrücklicher Ausweichweg. Für einen erneuten Build `uv run --locked python engine/build.py` verwenden. [Einrichtung, Lichtquellen und Materialwerte](../../skills/rendering/references/engine.md) · [Partikel](../../skills/rendering/references/particles.md)
 
 Vergleiche bei unveränderter Kamera einen einzelnen Zeitpunkt über `still --start`. Bei `high` werfen bis zu vier Punktlichter standardmäßig Schatten. Stelle die wichtigsten Lampen in der Szene zuerst auf. Die Bodenfläche bleibt matt, solange du ihr ein raues Material wie `asphalt` gibst. Gib Pfützen ihre eigene Geometrie mit `puddle`. Lasse bei einer Tagesszene das HDR-Panorama zunächst weg.
 

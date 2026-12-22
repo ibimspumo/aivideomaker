@@ -4,7 +4,7 @@ Der [Vergleich von Jad M.H](https://www.youtube.com/watch?v=6DOYYY76xL4&t=323s) 
 
 ## Was hier getestet wird
 
-[runner.cpp](runner.cpp) berechnet Laufphase, Hüftbewegung und Gelenkhierarchie. Die sechs lokalen 4×4-Matrizen liefern Position und Rotation für Oberkörper, Kopf, zwei Arme und zwei Beine. [compare.py](compare.py) verbindet sie mit den vorhandenen Meshes, Haaren, Gesichtern, Ärmeln und Hosen. Python kontrolliert die Szene, die bestehenden OpenGL-Shader berechnen Beleuchtung und Pixel. Dieser Versuch ist unabhängig vom [C++-Produktionsrenderer](../../engine/README.md).
+[runner.cpp](../../../experiments/cpp/runner.cpp) berechnet Laufphase, Hüftbewegung und Gelenkhierarchie. Die sechs lokalen 4×4-Matrizen liefern Position und Rotation für Oberkörper, Kopf, zwei Arme und zwei Beine. [compare.py](../../../experiments/cpp/compare.py) verbindet sie mit den vorhandenen Meshes, Haaren, Gesichtern, Ärmeln und Hosen. Python kontrolliert die Szene, die bestehenden OpenGL-Shader berechnen Beleuchtung und Pixel. Dieser Versuch ist unabhängig vom [C++-Produktionsrenderer](engine.md).
 
 Windows x64 mit Visual Studio Build Tools, MSVC und Windows SDK
 

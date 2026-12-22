@@ -39,6 +39,6 @@ Für eine neue Folge legt `uv run --locked town.py new projects/folge` eine loka
 | [Mimik](engine/art.py) | `face` wechselt ab einer Marke. `blink` und `speak` verwenden Intervalle mit exklusivem Ende. Ohne definierte Blinzelspur blinzeln Menschen automatisch. `speak` wechselt stilisierte Mundformen im vorgegebenen Sprachfenster. Die Spur erkennt keine Phoneme. |
 | Kevin | `model: "kevin"` nutzt das Katzenmodell. Kombiniere `look`, `blink`, `face` mit `happy`, `stun`, `locked`, `wink` oder `closed` und `paw` mit Intervallen zum Winken. Das Tier hat einen eigenen Bewegungsumfang. |
 | Kamera | `[Marke, AugeX, AugeY, AugeZ, ZielX, ZielY, ZielZ, Sichtfeld]`. Eine Marke hält die Einstellung fest, mehrere Marken erzeugen eine Kamerafahrt. |
-| Ton | [Mischung](../../docs/SOUND.md) mit Stimme, Geräuschen, Musik und wiederverwendbaren Sound-IDs. |
+| Ton | [Mischung](../../skills/sound-design/references/mix.md) mit Stimme, Geräuschen, Musik und wiederverwendbaren Sound-IDs. |
 
 Für Sonderfälle kann `scenes.py` direkt `perform(world.root, config, f)` aus `performance` aufrufen. Bei Menschen gibt die Funktion die Anker `root`, `torso`, `head`, `hand` und `legs` zurück. Befestige Schirme, Hüte oder Mikrofone daran. Das [Schirmbeispiel](showcase/scenes.py) zeigt die Handposition. Nach einem größeren Kostümwechsel Kollisionen am Boden und mit Requisiten prüfen. Das Rig verwendet starre Segmente und hat keine automatische Hinderniserkennung.
